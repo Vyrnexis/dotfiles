@@ -1,7 +1,7 @@
 # Personal NimLaunch configuration managed by GNU Stow.
 
 [window]
-width = 500
+width = 600
 opacity = 1.0
 max_visible_items = 10
 center = true
@@ -11,7 +11,7 @@ vertical_align = "one-third"
 display = 0
 
 [font]
-fontname = "JetBrainsMono Nerd Font:size=16"
+fontname = "JetBrainsMono Nerd Font:size=24"
 
 [input]
 prompt = "> "
@@ -33,39 +33,39 @@ enabled = true
 
 [[shortcuts]]
 prefix = ":g"
-label  = "Search Google: "
-base   = "https://www.google.com/search?q={query}"
-mode   = "url"
+label = "Search Google: "
+base = "https://www.google.com/search?q={query}"
+mode = "url"
 
 [[shortcuts]]
 prefix = ":w"
-label  = "Search Wiki: "
-base   = "https://en.wikipedia.org/wiki/Special:Search?search={query}"
-mode   = "url"
+label = "Search Wiki: "
+base = "https://en.wikipedia.org/wiki/Special:Search?search={query}"
+mode = "url"
 
 [[shortcuts]]
 prefix = ":y"
-label  = "Search YouTube: "
-base   = "https://www.youtube.com/results?search_query={query}"
-mode   = "url"
+label = "Search YouTube: "
+base = "https://www.youtube.com/results?search_query={query}"
+mode = "url"
 
 [[shortcuts]]
 prefix = ":man"
-label  = "Man page search: "
-base   = "https://man.archlinux.org/search?q={query}"
-mode   = "url"
+label = "Man page search: "
+base = "https://man.archlinux.org/search?q={query}"
+mode = "url"
 
 [[shortcuts]]
 prefix = ":gh"
-label  = "Search GitHub: "
-base   = "https://github.com/search?q={query}&type=code"
-mode   = "url"
+label = "Search GitHub: "
+base = "https://github.com/search?q={query}&type=code"
+mode = "url"
 
 [[shortcuts]]
 prefix = ":aw"
-label  = "Search Arch Wiki: "
-base   = "https://wiki.archlinux.org/index.php?search={query}"
-mode   = "url"
+label = "Search Arch Wiki: "
+base = "https://wiki.archlinux.org/index.php?search={query}"
+mode = "url"
 
 # ==========================
 # Groups
@@ -101,234 +101,234 @@ query_mode = "filter"
 # Service inspection passes the typed unit name to the selected command.
 
 [[shortcuts]]
-group     = "svc"
-label     = "systemctl status: "
-base      = "systemctl status {query}"
-mode      = "shell"
+group = "svc"
+label = "systemctl status: "
+base = "systemctl status {query}"
+mode = "shell"
 
 [[shortcuts]]
-group     = "svc"
-label     = "systemctl show: "
-base      = "systemctl show {query}"
-mode      = "shell"
+group = "svc"
+label = "systemctl show: "
+base = "systemctl show {query}"
+mode = "shell"
 
 [[shortcuts]]
-group     = "svc"
-label     = "systemctl cat: "
-base      = "systemctl cat {query}"
-mode      = "shell"
+group = "svc"
+label = "systemctl cat: "
+base = "systemctl cat {query}"
+mode = "shell"
 
 [[shortcuts]]
-group     = "svc"
-label     = "journalctl -u (this boot): "
-base      = "journalctl -u {query} -b"
-mode      = "shell"
+group = "svc"
+label = "journalctl -u (this boot): "
+base = "journalctl -u {query} -b"
+mode = "shell"
 
 [[shortcuts]]
-group     = "svc"
-label     = "journalctl -u (recent errors): "
-base      = "journalctl -u {query} -xe"
-mode      = "shell"
+group = "svc"
+label = "journalctl -u (recent errors): "
+base = "journalctl -u {query} -xe"
+mode = "shell"
 
 [[shortcuts]]
 group = "docs"
 label = "Nim language documentation"
-base  = "https://nim-lang.org/docs/"
-mode  = "url"
+base = "https://nim-lang.org/docs/"
+mode = "url"
 
 [[shortcuts]]
 group = "docs"
 label = "Go package documentation"
-base  = "https://pkg.go.dev/"
-mode  = "url"
+base = "https://pkg.go.dev/"
+mode = "url"
 
 [[shortcuts]]
 group = "docs"
 label = "Python documentation"
-base  = "https://docs.python.org/3/"
-mode  = "url"
+base = "https://docs.python.org/3/"
+mode = "url"
 
 [[shortcuts]]
 group = "docs"
 label = "Free Pascal documentation"
-base  = "https://www.freepascal.org/docs.html"
-mode  = "url"
+base = "https://www.freepascal.org/docs.html"
+mode = "url"
 
 [[shortcuts]]
-group     = "cheats"
-label     = "Helix keybindings"
-base      = "exec \"$HOME/.local/bin/helix-cheatsheet\""
-mode      = "shell"
-run_mode  = "terminal"
+group = "cheats"
+label = "Helix keybindings"
+base = "exec \"$HOME/.local/bin/helix-cheatsheet\""
+mode = "shell"
+run_mode = "terminal"
 stay_open = false
 
 [[shortcuts]]
-group     = "cheats"
-label     = "Kitty shortcuts"
-base      = "exec \"$HOME/.local/bin/kitty-cheatsheet\""
-mode      = "shell"
-run_mode  = "terminal"
+group = "cheats"
+label = "Kitty shortcuts"
+base = "exec \"$HOME/.local/bin/kitty-cheatsheet\""
+mode = "shell"
+run_mode = "terminal"
 stay_open = false
 
 [[shortcuts]]
-group     = "cheats"
-label     = "Neovim keybindings"
-base      = "exec \"$HOME/.local/bin/nvim-cheatsheet\""
-mode      = "shell"
-run_mode  = "terminal"
+group = "cheats"
+label = "Neovim keybindings"
+base = "exec \"$HOME/.local/bin/nvim-cheatsheet\""
+mode = "shell"
+run_mode = "terminal"
 stay_open = false
 
 [[shortcuts]]
-group     = "ss"
-label     = "Screenshot area -> clipboard"
-base      = "$HOME/.config/nimlaunch/scripts/nimlaunch_screenshot.sh area clipboard"
-mode      = "shell"
-run_mode  = "spawn"
+group = "ss"
+label = "Screenshot area -> clipboard"
+base = "$HOME/.config/nimlaunch/scripts/nimlaunch_screenshot.sh area clipboard"
+mode = "shell"
+run_mode = "spawn"
 
 [[shortcuts]]
-group     = "ss"
-label     = "Screenshot area -> save"
-base      = "$HOME/.config/nimlaunch/scripts/nimlaunch_screenshot.sh area save"
-mode      = "shell"
-run_mode  = "spawn"
+group = "ss"
+label = "Screenshot area -> save"
+base = "$HOME/.config/nimlaunch/scripts/nimlaunch_screenshot.sh area save"
+mode = "shell"
+run_mode = "spawn"
 
 [[shortcuts]]
-group     = "ss"
-label     = "Full screenshot -> clipboard"
-base      = "$HOME/.config/nimlaunch/scripts/nimlaunch_screenshot.sh full clipboard"
-mode      = "shell"
-run_mode  = "spawn"
+group = "ss"
+label = "Full screenshot -> clipboard"
+base = "$HOME/.config/nimlaunch/scripts/nimlaunch_screenshot.sh full clipboard"
+mode = "shell"
+run_mode = "spawn"
 
 [[shortcuts]]
-group     = "ss"
-label     = "Full screenshot -> save"
-base      = "$HOME/.config/nimlaunch/scripts/nimlaunch_screenshot.sh full save"
-mode      = "shell"
-run_mode  = "spawn"
+group = "ss"
+label = "Full screenshot -> save"
+base = "$HOME/.config/nimlaunch/scripts/nimlaunch_screenshot.sh full save"
+mode = "shell"
+run_mode = "spawn"
 
 # ==========================
 # Script integrations
 # ==========================
 
 [[shortcuts]]
-prefix    = ":m"
-label     = "Calculate: "
-base      = "$HOME/.config/nimlaunch/scripts/nimlaunch_calculator.sh {query}"
-mode      = "shell"
-run_mode  = "spawn"
+prefix = ":m"
+label = "Calculate: "
+base = "$HOME/.config/nimlaunch/scripts/nimlaunch_calculator.sh {query}"
+mode = "shell"
+run_mode = "spawn"
 stay_open = false
 
 [[shortcuts]]
-group     = "scripts"
-label     = "Audio Sink"
-base      = "$HOME/.config/nimlaunch/scripts/nimlaunch_audio.sh"
-mode      = "shell"
-run_mode  = "spawn"
+group = "scripts"
+label = "Audio Sink"
+base = "$HOME/.config/nimlaunch/scripts/nimlaunch_audio.sh"
+mode = "shell"
+run_mode = "spawn"
 stay_open = false
 
 [[shortcuts]]
-group     = "scripts"
-label     = "Window Switcher"
-base      = "$HOME/.config/nimlaunch/scripts/nimlaunch_windows.sh"
-mode      = "shell"
-run_mode  = "spawn"
+group = "scripts"
+label = "Window Switcher"
+base = "$HOME/.config/nimlaunch/scripts/nimlaunch_windows.sh"
+mode = "shell"
+run_mode = "spawn"
 stay_open = false
 
 [[shortcuts]]
-group     = "scripts"
-label     = "Steam Games"
-base      = "$HOME/.config/nimlaunch/scripts/nimlaunch_steam.sh"
-mode      = "shell"
-run_mode  = "spawn"
+group = "scripts"
+label = "Steam Games"
+base = "$HOME/.config/nimlaunch/scripts/nimlaunch_steam.sh"
+mode = "shell"
+run_mode = "spawn"
 stay_open = false
 
 [[shortcuts]]
-group     = "scripts"
-label     = "Clipboard Manager"
-base      = "$HOME/.config/nimlaunch/scripts/nimlaunch_clipboard.sh"
-mode      = "shell"
-run_mode  = "spawn"
+group = "scripts"
+label = "Clipboard Manager"
+base = "$HOME/.config/nimlaunch/scripts/nimlaunch_clipboard.sh"
+mode = "shell"
+run_mode = "spawn"
 stay_open = false
 
 [[shortcuts]]
-group     = "scripts"
-label     = "WiFi Network Manager"
-base      = "$HOME/.config/nimlaunch/scripts/nimlaunch_wifi.sh"
-mode      = "shell"
-run_mode  = "spawn"
+group = "scripts"
+label = "WiFi Network Manager"
+base = "$HOME/.config/nimlaunch/scripts/nimlaunch_wifi.sh"
+mode = "shell"
+run_mode = "spawn"
 stay_open = false
 
 [[shortcuts]]
-group     = "scripts"
-label     = "Bluetooth Manager"
-base      = "$HOME/.config/nimlaunch/scripts/nimlaunch_bluetooth.sh"
-mode      = "shell"
-run_mode  = "spawn"
+group = "scripts"
+label = "Bluetooth Manager"
+base = "$HOME/.config/nimlaunch/scripts/nimlaunch_bluetooth.sh"
+mode = "shell"
+run_mode = "spawn"
 stay_open = false
 
 [[shortcuts]]
-group     = "sys"
-label     = "Lock session"
-base      = "loginctl lock-session"
-mode      = "shell"
-run_mode  = "spawn"
+group = "sys"
+label = "Lock session"
+base = "loginctl lock-session"
+mode = "shell"
+run_mode = "spawn"
 stay_open = false
 
 [[shortcuts]]
-group     = "sys"
-label     = "Suspend system"
-base      = "systemctl suspend"
-mode      = "shell"
-run_mode  = "spawn"
+group = "sys"
+label = "Suspend system"
+base = "systemctl suspend"
+mode = "shell"
+run_mode = "spawn"
 stay_open = false
 
 [[shortcuts]]
-group     = "sys"
-label     = "Log out"
-base      = "loginctl terminate-user \"$USER\""
-mode      = "shell"
-run_mode  = "spawn"
+group = "sys"
+label = "Log out"
+base = "loginctl terminate-user \"$USER\""
+mode = "shell"
+run_mode = "spawn"
 stay_open = false
 
 [[shortcuts]]
-group     = "sys"
-label     = "Reboot system"
-base      = "systemctl reboot"
-mode      = "shell"
-run_mode  = "spawn"
+group = "sys"
+label = "Reboot system"
+base = "systemctl reboot"
+mode = "shell"
+run_mode = "spawn"
 stay_open = false
 
 [[shortcuts]]
-group     = "sys"
-label     = "Shut down system"
-base      = "systemctl poweroff"
-mode      = "shell"
-run_mode  = "spawn"
+group = "sys"
+label = "Shut down system"
+base = "systemctl poweroff"
+mode = "shell"
+run_mode = "spawn"
 stay_open = false
 
 [[shortcuts]]
-group     = "proj"
-label     = "NimLaunch repo"
-base      = "~/Projects/Gits/github/Vyrnexis/NimLaunch"
-mode      = "file"
+group = "proj"
+label = "NimLaunch repo"
+base = "~/Projects/Gits/github/Vyrnexis/NimLaunch"
+mode = "file"
 
 [[shortcuts]]
-group     = "proj"
-label     = "Nymph"
-base      = "~/Projects/Gits/github/Vyrnexis/Nymph"
-mode      = "file"
+group = "proj"
+label = "Nymph"
+base = "~/Projects/Gits/github/Vyrnexis/Nymph"
+mode = "file"
 
 [[shortcuts]]
-group     = "proj"
-label     = "Solus Welcome App"
-base      = "~/Projects/Gits/github/Vyrnexis/welcome-app"
-mode      = "file"
+group = "proj"
+label = "Solus Welcome App"
+base = "~/Projects/Gits/github/Vyrnexis/welcome-app"
+mode = "file"
 
 [[shortcuts]]
-group     = "proj"
-label     = "Omawrite Standalone"
-base      = "~/Projects/Gits/github/Vyrnexis/Omawrite-Standalone"
-mode      = "file"
+group = "proj"
+label = "Omawrite Standalone"
+base = "~/Projects/Gits/github/Vyrnexis/Omawrite-Standalone"
+mode = "file"
 
 # ==========================
 # Themes
@@ -336,121 +336,121 @@ mode      = "file"
 # Preview and select these themes with `:t`.
 
 [[themes]]
-name                = "Default"
-bgColorHex          = "#2E3440"
-fgColorHex          = "#D8DEE9"
+name = "Default"
+bgColorHex = "#2E3440"
+fgColorHex = "#D8DEE9"
 highlightBgColorHex = "#88C0D0"
 highlightFgColorHex = "#2E3440"
-borderColorHex      = "#8BE9FD"
-matchFgColorHex     = "#f8c291"
+borderColorHex = "#8BE9FD"
+matchFgColorHex = "#f8c291"
 
 [[themes]]
-name                = "Ayu Dark"
-bgColorHex          = "#0F1419"
-fgColorHex          = "#BFBDB6"
+name = "Ayu Dark"
+bgColorHex = "#0F1419"
+fgColorHex = "#BFBDB6"
 highlightBgColorHex = "#59C2FF"
 highlightFgColorHex = "#0F1419"
-borderColorHex      = "#1F2328"
-matchFgColorHex     = ""
+borderColorHex = "#1F2328"
+matchFgColorHex = ""
 
 [[themes]]
-name                = "Ayu Light"
-bgColorHex          = "#FAFAFA"
-fgColorHex          = "#5C6773"
+name = "Ayu Light"
+bgColorHex = "#FAFAFA"
+fgColorHex = "#5C6773"
 highlightBgColorHex = "#399EE6"
 highlightFgColorHex = "#FAFAFA"
-borderColorHex      = "#F0F0F0"
-matchFgColorHex     = ""
+borderColorHex = "#F0F0F0"
+matchFgColorHex = ""
 
 [[themes]]
-name                = "Catppuccin Frappe"
-bgColorHex          = "#303446"
-fgColorHex          = "#C6D0F5"
+name = "Catppuccin Frappe"
+bgColorHex = "#303446"
+fgColorHex = "#C6D0F5"
 highlightBgColorHex = "#8CAAEE"
 highlightFgColorHex = "#303446"
-borderColorHex      = "#414559"
-matchFgColorHex     = ""
+borderColorHex = "#414559"
+matchFgColorHex = ""
 
 [[themes]]
-name                = "Catppuccin Latte"
-bgColorHex          = "#EFF1F5"
-fgColorHex          = "#4C4F69"
+name = "Catppuccin Latte"
+bgColorHex = "#EFF1F5"
+fgColorHex = "#4C4F69"
 highlightBgColorHex = "#1E66F5"
 highlightFgColorHex = "#EFF1F5"
-borderColorHex      = "#BCC0CC"
-matchFgColorHex     = ""
+borderColorHex = "#BCC0CC"
+matchFgColorHex = ""
 
 [[themes]]
-name                = "Catppuccin Macchiato"
-bgColorHex          = "#24273A"
-fgColorHex          = "#CAD3F5"
+name = "Catppuccin Macchiato"
+bgColorHex = "#24273A"
+fgColorHex = "#CAD3F5"
 highlightBgColorHex = "#8AADF4"
 highlightFgColorHex = "#24273A"
-borderColorHex      = "#363A4F"
-matchFgColorHex     = ""
+borderColorHex = "#363A4F"
+matchFgColorHex = ""
 
 [[themes]]
-name                = "Catppuccin Mocha"
-bgColorHex          = "#1E1E2E"
-fgColorHex          = "#CDD6F4"
+name = "Catppuccin Mocha"
+bgColorHex = "#1E1E2E"
+fgColorHex = "#CDD6F4"
 highlightBgColorHex = "#89B4FA"
 highlightFgColorHex = "#1E1E2E"
-borderColorHex      = "#313244"
-matchFgColorHex     = ""
+borderColorHex = "#313244"
+matchFgColorHex = ""
 
 [[themes]]
-name                = "Dracula"
-bgColorHex          = "#282A36"
-fgColorHex          = "#F8F8F2"
+name = "Dracula"
+bgColorHex = "#282A36"
+fgColorHex = "#F8F8F2"
 highlightBgColorHex = "#BD93F9"
 highlightFgColorHex = "#282A36"
-borderColorHex      = "#44475A"
-matchFgColorHex     = ""
+borderColorHex = "#44475A"
+matchFgColorHex = ""
 
 [[themes]]
-name                = "GitHub Dark"
-bgColorHex          = "#0D1117"
-fgColorHex          = "#E6EDF3"
+name = "GitHub Dark"
+bgColorHex = "#0D1117"
+fgColorHex = "#E6EDF3"
 highlightBgColorHex = "#388BFD"
 highlightFgColorHex = "#0D1117"
-borderColorHex      = "#30363D"
-matchFgColorHex     = ""
+borderColorHex = "#30363D"
+matchFgColorHex = ""
 
 [[themes]]
-name                = "GitHub Light"
-bgColorHex          = "#FFFFFF"
-fgColorHex          = "#1F2328"
+name = "GitHub Light"
+bgColorHex = "#FFFFFF"
+fgColorHex = "#1F2328"
 highlightBgColorHex = "#0969DA"
 highlightFgColorHex = "#FFFFFF"
-borderColorHex      = "#D1D9E0"
-matchFgColorHex     = ""
+borderColorHex = "#D1D9E0"
+matchFgColorHex = ""
 
 [[themes]]
-name                = "Gruvbox Dark"
-bgColorHex          = "#282828"
-fgColorHex          = "#EBDBB2"
+name = "Gruvbox Dark"
+bgColorHex = "#282828"
+fgColorHex = "#EBDBB2"
 highlightBgColorHex = "#83A598"
 highlightFgColorHex = "#282828"
-borderColorHex      = "#3C3836"
-matchFgColorHex     = ""
+borderColorHex = "#3C3836"
+matchFgColorHex = ""
 
 [[themes]]
-name                = "Gruvbox Light"
-bgColorHex          = "#FBF1C7"
-fgColorHex          = "#3C3836"
+name = "Gruvbox Light"
+bgColorHex = "#FBF1C7"
+fgColorHex = "#3C3836"
 highlightBgColorHex = "#83A598"
 highlightFgColorHex = "#FBF1C7"
-borderColorHex      = "#EBDBB2"
-matchFgColorHex     = ""
+borderColorHex = "#EBDBB2"
+matchFgColorHex = ""
 
 [[themes]]
-name                = "Nord"
-bgColorHex          = "#2E3440"
-fgColorHex          = "#D8DEE9"
+name = "Nord"
+bgColorHex = "#2E3440"
+fgColorHex = "#D8DEE9"
 highlightBgColorHex = "#88C0D0"
 highlightFgColorHex = "#2E3440"
-borderColorHex      = "#4C566A"
-matchFgColorHex     = ""
+borderColorHex = "#4C566A"
+matchFgColorHex = ""
 [theme]
 # NimLaunch updates this value when a theme is selected.
 last_chosen = "Default"
