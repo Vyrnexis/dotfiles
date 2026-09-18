@@ -7,6 +7,7 @@ path=(
   "$HOME/go/bin"
   "$HOME/.nimble/bin"
   "$HOME/.local/share/grabnim/current/bin"
+  "$HOME/.choosenim/toolchains/nimony/bin"
   "$HOME/.opencode/bin"
   "$HOME/.steel/bin"
   $path
