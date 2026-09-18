@@ -1,165 +1,163 @@
-# Helix Configuration
+# Helix development configuration
 
-Personal configuration for Helix 25.07 with the experimental Steel plugin
-system, managed with GNU Stow.
+An opinionated Helix configuration for software development, built around the
+experimental [Steel plugin system][steel-helix]. It provides:
 
-## Features
+- Catppuccin Mocha, relative line numbers, inlay hints, indent guides, rainbow
+  brackets, soft wrapping, autosave, and a development-focused status line.
+- Language tooling for Nim, Go, Python, Rust, Pascal, CSS, HTML, TOML, JSON,
+  Markdown, and shell scripts.
+- File browsing through Helix or [Superfile], Lazygit integration, and custom
+  navigation and buffer keybindings.
+- [CodeSnap] commands for rendering selections to the clipboard or image files.
 
-- Catppuccin Mocha theme, relative line numbers, soft wrapping, indent guides,
-  rainbow brackets, inline diagnostics, and Wayland clipboard support.
-- Delayed and focus-lost auto-save.
-- Language tooling for Nim, Go, Python, Rust, Pascal, Bash, Markdown, TOML,
-  JSON, CSS, and HTML.
-- Superfile picker and Lazygit terminal integrations.
-- CodeSnap and Yank Flash Steel plugins.
+## Requirements
 
-## Structure
+Install Git, curl, a C/C++ build toolchain, and GNU Stow through your operating
+system. The Steel-enabled Helix fork is built from source with Rust.
 
-```text
-helix/.config/helix/
-├── config.toml
-├── languages.toml
-├── helix.scm
-├── init.scm
-└── themes/
-    └── yank_flash/
+### Install Rust
+
+Install Rust with [rustup]:
+
+```sh
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 ```
 
-- `config.toml` contains editor settings and keybindings.
-- `languages.toml` contains language servers and per-language overrides.
-- `helix.scm` exports and configures Steel commands.
-- `init.scm` loads plugins that register hooks at startup.
-- `themes/yank_flash` contains the temporary theme used for yank feedback.
+Cargo installs executables into `~/.cargo/bin`. Add it to your shell's `PATH`
+before building Helix.
 
-## Helix Runtime
+Fish:
 
-The Steel plugin system requires a Steel-enabled Helix build. On this machine,
-the checkout is located at `~/Projects/Rust/helix`.
-
-The Zsh package conditionally exports:
-
-```bash
-HELIX_RUNTIME="$HOME/Projects/Rust/helix/runtime"
+```fish
+fish_add_path "$HOME/.cargo/bin"
 ```
 
-The variable is only set when that directory exists. This avoids storing an
-absolute runtime symlink inside the Stow package and lets other machines use the
-runtime bundled with their Helix installation.
+Bash (`~/.bashrc`) or Zsh (`~/.zshrc`):
 
-## Installation
-
-```bash
-cd ~/dotfiles
-stow helix zsh
+```sh
+export PATH="$HOME/.cargo/bin:$PATH"
 ```
 
-Start a new shell after Stowing so `HELIX_RUNTIME` is available, then verify the
-configuration:
+Start a new shell, then confirm that `cargo --version` works. The Helix checkout
+pins its required Rust version, which rustup installs automatically when needed.
 
-```bash
-hx --health
+## Install Steel-enabled Helix
+
+Clone the Steel fork and build its `steel-event-system` branch:
+
+```sh
+git clone --branch steel-event-system https://github.com/mattwparas/helix.git ~/src/helix-steel
+cd ~/src/helix-steel
+cargo xtask steel
 ```
 
-## Steel Plugins
+This installs `hx`, `steel`, `steel-language-server`, `cargo-steel-lib`, and the
+`forge` package manager into `~/.cargo/bin`.
 
-Install the configured plugins with Steel's `forge` package manager:
+Helix also needs the checkout's `runtime` directory for themes, queries, and
+grammars. Set `HELIX_RUNTIME` in your shell profile:
 
-```bash
+```sh
+export HELIX_RUNTIME="$HOME/src/helix-steel/runtime"
+```
+
+For Fish, use:
+
+```fish
+set -Ux HELIX_RUNTIME "$HOME/src/helix-steel/runtime"
+```
+
+Alternatively, after installing this configuration, create a machine-local
+runtime link:
+
+```sh
+ln -s "$HOME/src/helix-steel/runtime" "$HOME/.config/helix/runtime"
+```
+
+The runtime link is intentionally not tracked because checkout locations differ
+between machines.
+
+## Install this configuration
+
+From the root of the dotfiles repository:
+
+```sh
+stow --target="$HOME" helix
+```
+
+Move or back up an existing `~/.config/helix` first if Stow reports a conflict.
+Do not use `stow --adopt` unless you intend to overwrite files in this repository.
+
+The configuration consists of:
+
+- `config.toml`: editor behavior, interface, and keybindings.
+- `languages.toml`: language-server, formatter, and grammar overrides.
+- `helix.scm`: Steel commands and CodeSnap configuration.
+- `init.scm`: required by the current Steel build to register exported commands.
+
+## Install CodeSnap
+
+Install the plugin and its renderer:
+
+```sh
 forge pkg install --git https://github.com/Vyrnexis/codesnap.hx.git
-forge pkg install --git https://github.com/dmyyy/yank-flash.hx.git
+cargo install silicon
 ```
 
-### CodeSnap
+Silicon also needs a clipboard utility. Install `wl-clipboard` for Wayland or
+`xclip` for X11 using your system package manager.
 
-CodeSnap turns the current selection into an image using `silicon`. It is
-configured for KDE Wayland with `wl-copy`:
+CodeSnap provides:
 
-```text
-:codesnap
-:codesnap-menu
-:codesnap ~/Pictures/example.png
-```
+- `:codesnap-menu`
+- `:codesnap` to copy a rendered selection
+- `:codesnap <path>` to save an image
 
-Required commands: `silicon` and `wl-copy`.
+## Development tools
 
-### Yank Flash
+Language integrations activate when their commands are available on `PATH`.
 
-Yank Flash briefly switches to the generated `yank_flash` theme after a yank.
-It is loaded from `init.scm` and requires the `yank-flash` Steel package.
-
-## Custom Keybindings
-
-| Key | Action |
-|-----|--------|
-| `Ctrl-s` | Save in normal or insert mode |
-| `Ctrl-q` | Quit |
-| `Ctrl-h` / `Ctrl-l` | Previous or next buffer |
-| `Ctrl-e` | Select a file through Superfile |
-| `Ctrl-g` | Open Lazygit in a detached Kitty window |
-| `Space e` | Open the workspace file explorer |
-| `Space E` | Open the current directory file explorer |
-| `X` | Extend the selection one line upward |
-| `%` | Match brackets |
-| `*` / `#` | Search for the current word forward or backward |
-| `$` / `0` | Move to the end or start of the line |
-| `G` | Move to the end of the file |
-
-The Superfile integration uses a chooser file scoped to the current Helix
-process, preventing collisions between concurrent editor sessions.
-
-## Language Tooling
-
-| Language | Server | Formatter or checks |
-|----------|--------|---------------------|
+| Language | Language server | Formatter or checks |
+| --- | --- | --- |
 | Nim | `nimlsp`, `uwu_colors` | `nimpretty` |
-| Go | `gopls`, `uwu_colors` | `gopls` formatting |
-| Python | `pylsp`, `uwu_colors` | Available through installed pylsp plugins |
+| Go | `gopls`, `uwu_colors` | `gopls` |
+| Python | `pylsp`, `uwu_colors` | pylsp plugins |
 | Rust | `rust-analyzer`, `uwu_colors` | rust-analyzer and Clippy |
-| Pascal | `pasls`, `uwu_colors` | Available through Pascal LSP capabilities |
-| Bash | `bash-language-server` | Formatting disabled |
-| Markdown | `marksman` | Formatting disabled |
-| TOML | `taplo` | Taplo formatting |
-| CSS | `vscode-css-language-server`, `uwu_colors` | LSP formatting |
-| HTML | `vscode-html-language-server`, `uwu_colors` | LSP formatting |
-| JSON | `vscode-json-language-server` | LSP formatting |
+| Pascal | `pasls`, `uwu_colors` | Pascal LSP |
+| CSS | `vscode-css-language-server`, `uwu_colors` | language server |
+| HTML | `vscode-html-language-server`, `uwu_colors` | language server |
+| TOML | `taplo` | Taplo |
+| Markdown | `marksman` | none |
 
-Rust being installed does not automatically provide `rust-analyzer`; it must be
-installed separately.
+Install Rust Analyzer through the pinned Rust toolchain with:
 
-On Solus, install the remaining language tools with:
-
-```bash
-sudo eopkg install marksman
-npm install --global --prefix "$HOME/.local" bash-language-server
-cargo install --git https://github.com/rust-lang/rust-analyzer.git --locked rust-analyzer
+```sh
+rustup component add rust-analyzer
 ```
 
-The active Pascal server is maintained at
-[genericptr/pascal-language-server](https://github.com/genericptr/pascal-language-server).
-It does not publish prebuilt GitHub releases and must be built for Linux using
-Free Pascal and Lazarus. A macOS Mach-O build cannot run on Linux.
+The optional keybindings for external development tools require:
 
-## External Tools
+- `spf` for the `Ctrl-e` Superfile picker.
+- `kitty` and `lazygit` for the `Ctrl-g` Lazygit window.
 
-| Tool | Purpose |
-|------|---------|
-| `kitty` | Detached Lazygit terminal |
-| `lazygit` | Git interface |
-| `spf` | Superfile chooser |
-| `forge` | Steel package manager |
-| `silicon` | CodeSnap image renderer |
-| `wl-copy` and `wl-paste` | Wayland clipboard integration |
+Missing tools do not prevent Helix from starting; their related language or
+keybinding will be unavailable.
 
-## Diagnostics
+## Verify the setup
 
-Check a specific language integration with:
+Check the editor and each language you use:
 
-```bash
+```sh
+hx --version
+hx --health
+hx --health rust
 hx --health nim
-hx --health go
-hx --health bash
-hx --health markdown
 ```
 
-Helix reports command availability, runtime queries, formatter configuration,
-and debugger availability for each language.
+Inside Helix, run `:codesnap-menu` to confirm that Steel commands loaded.
+
+[CodeSnap]: https://github.com/Vyrnexis/codesnap.hx
+[rustup]: https://rustup.rs/
+[steel-helix]: https://github.com/mattwparas/helix/tree/steel-event-system
+[Superfile]: https://github.com/yorukot/superfile

@@ -1,6 +1,3 @@
-# Helix 25.07 Language Configuration
-# ~/.config/helix/languages.toml
-
 # ╔══════════════════════════════════════════════════════════════════════╗
 # ║  Language Servers                                                    ║
 # ╚══════════════════════════════════════════════════════════════════════╝
@@ -8,18 +5,6 @@
 # ── Nim ───────────────────────────────────────────────────────────────
 [language-server.nimlsp]
 command = "nimlsp"
-
-# ── Go ────────────────────────────────────────────────────────────────
-[language-server.gopls]
-command = "gopls"
-
-[language-server.gopls.config]
-hints.assignVariableTypes = true
-hints.compositeLiteralFields = true
-hints.constantValues = true
-hints.functionTypeParameters = true
-hints.parameterNames = true
-hints.rangeVariableTypes = true
 
 # ── Python ────────────────────────────────────────────────────────────
 [language-server.pylsp]
@@ -33,14 +18,6 @@ command = "rust-analyzer"
 
 [language-server.rust-analyzer.config]
 check.command = "clippy"
-
-[language-server.rust-analyzer.config.inlayHints]
-bindingModeHints.enable = false
-closingBraceHints.minLines = 10
-closureReturnTypeHints.enable = "with_block"
-discriminantHints.enable = "fieldless"
-lifetimeElisionHints.enable = "skip_trivial"
-typeHints.hideClosureInitialization = false
 typeHints.hideNamedConstructor = false
 
 # ── Pascal ────────────────────────────────────────────────────────────
@@ -63,36 +40,18 @@ args = ["lsp", "stdio"]
 # ── Nim ───────────────────────────────────────────────────────────────
 [[language]]
 name = "nim"
-scope = "source.nim"
-injection-regex = "nim"
-file-types = ["nim", "nims", "nimble"]
-comment-token = "#"
-indent = { tab-width = 2, unit = "  " }
 auto-format = true
 formatter = { command = "nimpretty", args = ["--stdin", "--indent:2"] }
 language-servers = ["nimlsp", "uwu"]
-auto-pairs = { '(' = ')', '[' = ']', '"' = '"', "'" = "'", '{' = '}' }
 
 # ── Go ────────────────────────────────────────────────────────────────
 [[language]]
 name = "go"
-auto-format = true
 language-servers = ["gopls", "uwu"]
-
-[[language]]
-name = "gomod"
-auto-format = true
-language-servers = ["gopls"]
-
-[[language]]
-name = "gowork"
-auto-format = true
-language-servers = ["gopls"]
 
 [[language]]
 name = "gotmpl"
 auto-format = true
-language-servers = ["gopls"]
 
 # ── Python ────────────────────────────────────────────────────────────
 [[language]]
@@ -103,18 +62,11 @@ language-servers = ["pylsp", "uwu"]
 # ── Rust ──────────────────────────────────────────────────────────────
 [[language]]
 name = "rust"
-auto-format = true
 language-servers = ["rust-analyzer", "uwu"]
 
 # ── Pascal ────────────────────────────────────────────────────────────
 [[language]]
 name = "pascal"
-scope = "source.pascal"
-injection-regex = "pascal"
-file-types = ["pas", "pp", "inc", "lpr", "lfm"]
-comment-token = "//"
-block-comment-tokens = { start = "{", end = "}" }
-indent = { tab-width = 2, unit = "  " }
 auto-format = true
 language-servers = ["pasls", "uwu"]
 
@@ -125,13 +77,11 @@ source = { git = "https://github.com/Isopod/tree-sitter-pascal", rev = "2fd40f47
 # ── CSS (with uwu for inline color swatches) ─────────────────────────
 [[language]]
 name = "css"
-auto-format = true
 language-servers = ["vscode-css-language-server", "uwu"]
 
 # ── HTML ──────────────────────────────────────────────────────────────
 [[language]]
 name = "html"
-auto-format = true
 language-servers = ["vscode-html-language-server", "uwu"]
 
 # ── TOML ──────────────────────────────────────────────────────────────
@@ -148,11 +98,5 @@ auto-format = true
 # ── Markdown ──────────────────────────────────────────────────────────
 [[language]]
 name = "markdown"
-auto-format = false
 soft-wrap.enable = true
 language-servers = ["marksman"]
-
-# ── Bash / Shell ──────────────────────────────────────────────────────
-[[language]]
-name = "bash"
-auto-format = false

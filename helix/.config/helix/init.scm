@@ -1,2 +1,1 @@
-;; Enable visual feedback after yank commands.
-(require "yank-flash/yank-flash.scm")
+;; Required for global Steel command registration by this Helix build.

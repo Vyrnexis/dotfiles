@@ -3,3 +3,6 @@
 *.swp
 *.swo
 .DS_Store
+
+# Machine-local Helix runtime checkout
+helix/.config/helix/runtime

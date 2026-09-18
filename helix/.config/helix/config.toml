@@ -1,29 +1,17 @@
-# Helix 25.07 Configuration
-# ~/.config/helix/config.toml
-
 theme = "catppuccin_mocha"
 
 # ── Editor ────────────────────────────────────────────────────────────
 [editor]
 line-number = "relative"
-mouse = true
 cursorline = true
 bufferline = "multiple"
 auto-save = { focus-lost = true, after-delay.enable = true, after-delay.timeout = 5000 }
 color-modes = true
 true-color = true
-idle-timeout = 250
 completion-trigger-len = 1
 text-width = 100
-default-line-ending = "lf"
 popup-border = "all"
-end-of-line-diagnostics = "hint"
-auto-pairs = true
 rainbow-brackets = true
-
-[editor.search]
-smart-case = true
-wrap-around = true
 
 [editor.cursor-shape]
 insert = "bar"
@@ -32,7 +20,6 @@ select = "underline"
 
 [editor.file-picker]
 hidden = false
-git-ignore = true
 
 # ── Statusline ────────────────────────────────────────────────────────
 [editor.statusline]
@@ -41,17 +28,9 @@ center = ["file-name", "file-modification-indicator", "read-only-indicator"]
 right = ["selections", "register", "position", "file-encoding", "file-line-ending", "file-type"]
 separator = "│"
 
-[editor.statusline.mode]
-normal = "NOR"
-insert = "INS"
-select = "SEL"
-
 # ── LSP ───────────────────────────────────────────────────────────────
 [editor.lsp]
-display-messages = true
 display-inlay-hints = true
-auto-signature-help = true
-snippets = true
 
 # ── Indent Guides ─────────────────────────────────────────────────────
 [editor.indent-guides]
@@ -67,10 +46,6 @@ layout = ["diagnostics", "spacer", "line-numbers", "spacer", "diff"]
 [editor.soft-wrap]
 enable = true
 wrap-at-text-width = true
-
-# ── Smart Tab ─────────────────────────────────────────────────────────
-[editor.smart-tab]
-enable = true
 
 # ── Whitespace Rendering ──────────────────────────────────────────────
 [editor.whitespace.render]
