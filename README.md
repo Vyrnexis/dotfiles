@@ -8,6 +8,7 @@ Personal Linux configuration managed as GNU Stow packages.
 - `helix`: Helix editor configuration and language-server settings
 - `kitty`: Kitty terminal configuration and Dracula theme
 - `nimlaunch`: NimLaunch configuration and launcher scripts
+- `nymph`: Nymph system-summary configuration and custom logo
 - `nvim`: minimal Lua-based Neovim configuration
 - `zsh`: XDG-based Zsh configuration, plugins, and Starship prompt
 
@@ -51,8 +52,8 @@ fi
 Preview the links, then install all packages:
 
 ```bash
-stow --no --verbose=2 --target="$HOME" bin helix kitty nimlaunch nvim zsh
-stow --target="$HOME" bin helix kitty nimlaunch nvim zsh
+stow --no --verbose=2 --target="$HOME" bin helix kitty nimlaunch nymph nvim zsh
+stow --target="$HOME" bin helix kitty nimlaunch nymph nvim zsh
 ```
 
 Existing files at a target path can cause Stow conflicts. Review and move those
@@ -64,13 +65,13 @@ replace repository files with the target files.
 Restow packages after reorganizing files:
 
 ```bash
-stow --restow --target="$HOME" bin helix kitty nimlaunch nvim zsh
+stow --restow --target="$HOME" bin helix kitty nimlaunch nymph nvim zsh
 ```
 
 Remove the managed links without deleting repository files:
 
 ```bash
-stow --delete --target="$HOME" bin helix kitty nimlaunch nvim zsh
+stow --delete --target="$HOME" bin helix kitty nimlaunch nymph nvim zsh
 ```
 
 Update submodules after pulling repository changes:
