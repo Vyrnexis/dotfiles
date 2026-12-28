@@ -1,0 +1,12 @@
+# CodeSnap settings, written by the CodeSnap menu.
+# Values set with codesnap-configure! in helix.scm override this file.
+theme = "GitHub"
+background = "#aaaaff"
+shadow-blur = 15
+window-controls = true
+show-title = true
+line-numbers = true
+pad-horiz = 80
+pad-vert = 100
+font = "Hack"
+font-size = 26
