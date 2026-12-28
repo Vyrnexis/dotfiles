@@ -4,7 +4,8 @@ Personal configuration for my custom application launcher, [NimLaunch](https://g
 
 ## Features
 
-- One-third vertical placement with a ten-item result window.
+- One-third vertical placement (through the Wayland layer shell) with a ten-item
+  result window.
 - JetBrains Mono Nerd Font and selectable color themes.
 - Kitty integration for interactive terminal commands.
 - Filter groups for cheatsheets, documentation, projects, scripts, screenshots,
@@ -18,16 +19,27 @@ Personal configuration for my custom application launcher, [NimLaunch](https://g
 
 | Input | Action |
 |-------|--------|
-| `:cheats` | Choose a Helix, Kitty, or Neovim cheatsheet |
-| `:docs` | Choose Nim, Go, Python, or Free Pascal documentation |
-| `:scripts` | Open desktop and hardware integration tools |
-| `:sys` | Lock, suspend, log out, reboot, or shut down |
+| `:` | List every command |
+| `:st` | Launch an installed Steam game |
+| `:wifi` | Connect to a Wi-Fi network |
+| `:bt` | Toggle Bluetooth, connect or disconnect a paired device |
+| `:au` | Choose the default audio output |
+| `:cb` | Restore an entry from the clipboard history |
+| `:m [expr]` | Calculator; Enter works it out, Enter again copies it |
+| `:win` | Switch to an open window |
+| `:kill` | End or force quit a program, after asking |
+| `:ssh [host]` | Connect to a host from `~/.ssh/config`, or any other |
+| `:sys` | Lock, suspend, log out, reboot, or shut down; the last three ask first |
+| `:ss` | Region or monitor screenshot with Spectacle |
+| `:p` | Open a project folder |
+| `:d` | Open Nim, Go, Python, or Free Pascal documentation |
+| `:ch` | Open a Helix, Kitty, or Neovim cheatsheet |
 | `:svc <unit>` | Inspect a systemd service |
-| `:proj` | Open a configured project directory |
-| `:ss` | Capture an area or full-screen screenshot |
 | `:g`, `:w`, `:y` | Search Google, Wikipedia, or YouTube |
-| `:gh`, `:aw`, `:man` | Search GitHub, Arch Wiki, or manual pages |
-| `:m` | Calculate an expression and copy the result |
+| `:gh`, `:aw`, `:aur`, `:man` | Search GitHub, Arch Wiki, the AUR, or man pages |
+
+Groups filter as you type: `:sys reb` leaves only Reboot. Labels are also found
+without a prefix: `reboot` in the normal search.
 
 ## Structure
 
@@ -43,22 +55,17 @@ nimlaunch/.config/nimlaunch/
 
 | Tool | Install | Used for |
 |------|---------|----------|
-| `nimlaunch` | Build from source | The application launcher |
+| `nimlaunch` 0.15+ (`--input`) | `nimlaunch-bin` from the AUR, or build from source | The application launcher |
 | `kitty` | Package manager | Interactive terminal actions |
 | `JetBrainsMono Nerd Font` | [Nerd Fonts](https://github.com/ryanoasis/nerd-fonts) | Launcher text |
 
-Each plugin checks its own requirements and reports missing commands. Depending
-on the selected plugins, these include PipeWire, NetworkManager, BlueZ, Steam,
-Hyprland, KDE Klipper, `jq`, `bc`, `grim`, `slurp`, and `wl-copy`. Calculator
-results are still shown when the optional `wl-copy` command is unavailable.
+Each script checks its own requirements and reports missing commands: `steam`,
+`nmcli`, `bluetoothctl`, `wpctl`, `ssh`, `busctl` and `jq` (windows), and `qdbus6`
+for KDE Klipper (clipboard). Screenshots use Spectacle, and the session actions use
+KDE's `org.kde.Shutdown` D-Bus interface so Plasma saves the session.
 
-The clipboard plugin automatically uses `cliphist` with `wl-copy` when they are
-available, otherwise it uses KDE Klipper through `busctl`. Wi-Fi passwords are
-requested through `zenity` or `kdialog` so they are not shown in NimLaunch.
-
-The `:t` theme selector writes the selected theme to `[theme].last_chosen`.
-Because this file is linked from the repository, selecting a theme modifies the
-tracked configuration.
+The `:t` theme selector stores the chosen theme in `~/.local/state/nimlaunch`, so it
+does not modify this tracked file.
 
 ## Installation
 

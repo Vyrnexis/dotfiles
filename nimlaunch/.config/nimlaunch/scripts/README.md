@@ -15,6 +15,7 @@ action, or accept arguments from a shortcut.
   error notification.
 - Keep action IDs separate from display labels. Never recover a MAC address,
   application ID, window address, or similar identifier by parsing a label.
+- Ask for secrets with `nimlaunch --dmenu --password`, which hides the input.
 - Quote command arguments and do not print passwords, tokens, or clipboard
   contents.
 - Use exit `0` for success or cancellation, `1` for an operational failure, and
@@ -43,12 +44,11 @@ chmod +x ~/.config/nimlaunch/scripts/nimlaunch_example.sh
 
 ```toml
 [[shortcuts]]
-group     = "scripts"
-label     = "Example Plugin"
-base      = "$HOME/.config/nimlaunch/scripts/nimlaunch_example.sh"
-mode      = "shell"
-run_mode  = "spawn"
-stay_open = false
+prefix   = ":ex"
+label    = "Example plugin"
+base     = "$HOME/.config/nimlaunch/scripts/nimlaunch_example.sh"
+mode     = "shell"
+run_mode = "spawn"
 ```
 
 Use a `nimlaunch_` filename prefix to keep plugins recognizable. Environment
@@ -60,13 +60,17 @@ unquoted. NimLaunch applies shell-safe quoting before it substitutes the value.
 
 ## Included Plugins
 
-| Plugin | Purpose | Required commands |
-|--------|---------|-------------------|
-| `nimlaunch_audio.sh` | Select a PipeWire sink | `wpctl`, `pw-dump`, Perl `JSON::PP` |
-| `nimlaunch_bluetooth.sh` | Connect or disconnect a paired device | `bluetoothctl` |
-| `nimlaunch_calculator.sh` | Evaluate and optionally copy an expression | `bc`; optional `wl-copy` |
-| `nimlaunch_clipboard.sh` | Restore clipboard history | `cliphist` and `wl-copy`, or `busctl` and `jq` |
-| `nimlaunch_screenshot.sh` | Capture an area or full screen | `grim`; optional `slurp`, `wl-copy` by mode |
-| `nimlaunch_steam.sh` | Launch an installed Steam game | `steam` |
-| `nimlaunch_wifi.sh` | Connect to a visible Wi-Fi network | `nmcli`; `zenity` or `kdialog` for passwords |
-| `nimlaunch_windows.sh` | Focus a mapped Hyprland window | `hyprctl`, `jq` |
+These are copies of the examples in the NimLaunch repository
+(`examples/scripts`); update them from there.
+
+| Plugin | Shortcut | Purpose | Required commands |
+|--------|----------|---------|-------------------|
+| `nimlaunch_audio.sh` | `:au` | Select the default audio output | `wpctl` or `pactl` |
+| `nimlaunch_bluetooth.sh` | `:bt` | Power, connect or disconnect paired devices | `bluetoothctl` |
+| `nimlaunch_calculator.sh` | `:m` | Interactive calculator, copies the result | `awk`; optional `wl-copy` |
+| `nimlaunch_clipboard.sh` | `:cb` | Restore or clear clipboard history | `cliphist` + `wl-copy`, or Klipper + `qdbus6` |
+| `nimlaunch_processes.sh` | `:kill` | End or force quit a program, after asking | `ps` |
+| `nimlaunch_ssh.sh` | `:ssh` | Connect to an SSH host in a terminal | `ssh`, a terminal |
+| `nimlaunch_steam.sh` | `:st` | Launch an installed Steam game | `steam`, `awk` |
+| `nimlaunch_wifi.sh` | `:wifi` | Connect, rescan, toggle Wi-Fi | `nmcli` |
+| `nimlaunch_windows.sh` | `:win` | Switch to an open window | KDE: `busctl`, `jq` |

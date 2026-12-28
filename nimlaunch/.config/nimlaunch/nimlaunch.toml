@@ -1,456 +1,331 @@
-# Personal NimLaunch configuration managed by GNU Stow.
+# NimLaunch — personal configuration (KDE Plasma, Wayland; managed by GNU Stow)
+#
+# Only non-default settings are listed; see docs/configuration.md for the rest.
+# Themes are built in: browse with `:t`, the choice is remembered automatically.
+#
+#   Quick tools                         Menus (type a few letters to filter)
+#   :st      Steam games                :sys     lock / suspend / log out / power
+#   :wifi    Wi-Fi networks             :ss      screenshots (Spectacle)
+#   :bt      Bluetooth devices          :p       project folders
+#   :au      audio output               :d       documentation
+#   :cb      clipboard history          :ch      cheatsheets
+#   :m [x]   calculator                 :svc <unit>  systemd service tools
+#   :win     switch window
+#   :kill    end a program
+#   :ssh [host]  SSH in kitty
+#
+#   Web:  :g Google  :w Wikipedia  :y YouTube  :gh GitHub
+#         :aw Arch Wiki  :aur AUR  :man man pages
+#
+# Built in: :s file search  :r run command  :c config files  :t themes
+# `:` alone lists everything; Enter runs the quick tools straight away.
+# Labels work too: `reboot` finds Reboot in :sys.
 
 [window]
 width = 600
-opacity = 1.0
 max_visible_items = 10
-center = true
-position_x = 20
-position_y = 500
 vertical_align = "one-third"
-display = 0
+layer_shell = true          # Wayland: makes the position above take effect
+video_driver = "wayland"    # else it may start on X11, where that has no effect
 
 [font]
-fontname = "JetBrainsMono Nerd Font:size=24"
-
-[input]
-prompt = "> "
-cursor = "_"
-vim_mode = false
+fontname = "JetBrainsMono Nerd Font:size=16"
 
 [terminal]
 program = "kitty"
 
-[border]
-width = 2
+# ── Quick tools: dmenu scripts behind short prefixes ────────────────────
 
-[icons]
-enabled = true
+[[shortcuts]]
+prefix   = ":st"
+label    = "Steam games"
+base     = "$HOME/.config/nimlaunch/scripts/nimlaunch_steam.sh"
+mode     = "shell"
+run_mode = "spawn"
 
-# ==========================
-# Search shortcuts
-# ==========================
+[[shortcuts]]
+prefix   = ":wifi"
+label    = "Wi-Fi networks"
+base     = "$HOME/.config/nimlaunch/scripts/nimlaunch_wifi.sh"
+mode     = "shell"
+run_mode = "spawn"
+
+[[shortcuts]]
+prefix   = ":bt"
+label    = "Bluetooth devices"
+base     = "$HOME/.config/nimlaunch/scripts/nimlaunch_bluetooth.sh"
+mode     = "shell"
+run_mode = "spawn"
+
+[[shortcuts]]
+prefix   = ":au"
+label    = "Audio output"
+base     = "$HOME/.config/nimlaunch/scripts/nimlaunch_audio.sh"
+mode     = "shell"
+run_mode = "spawn"
+
+[[shortcuts]]
+prefix   = ":cb"
+label    = "Clipboard history"
+base     = "$HOME/.config/nimlaunch/scripts/nimlaunch_clipboard.sh"
+mode     = "shell"
+run_mode = "spawn"
+
+# `:m 2*(3+4)` opens the calculator with the answer; `:m` alone starts empty.
+# No {query}: typed text is added at the end, and picking `:m` runs at once.
+[[shortcuts]]
+prefix   = ":m"
+label    = "Calculator"
+base     = "$HOME/.config/nimlaunch/scripts/nimlaunch_calculator.sh"
+mode     = "shell"
+run_mode = "spawn"
+
+[[shortcuts]]
+prefix   = ":win"
+label    = "Switch window"
+base     = "$HOME/.config/nimlaunch/scripts/nimlaunch_windows.sh"
+mode     = "shell"
+run_mode = "spawn"
+
+# Asks before it ends anything.
+[[shortcuts]]
+prefix   = ":kill"
+label    = "End a program"
+base     = "$HOME/.config/nimlaunch/scripts/nimlaunch_processes.sh"
+mode     = "shell"
+run_mode = "spawn"
+
+# `:ssh` lists the hosts in ~/.ssh/config; `:ssh me@server` connects at once.
+[[shortcuts]]
+prefix   = ":ssh"
+label    = "SSH hosts"
+base     = "$HOME/.config/nimlaunch/scripts/nimlaunch_ssh.sh"
+mode     = "shell"
+run_mode = "spawn"
+
+# ── Web searches ────────────────────────────────────────────────────────
 
 [[shortcuts]]
 prefix = ":g"
-label = "Search Google: "
-base = "https://www.google.com/search?q={query}"
-mode = "url"
+label  = "Search Google: "
+base   = "https://www.google.com/search?q={query}"
 
 [[shortcuts]]
 prefix = ":w"
-label = "Search Wiki: "
-base = "https://en.wikipedia.org/wiki/Special:Search?search={query}"
-mode = "url"
+label  = "Search Wikipedia: "
+base   = "https://en.wikipedia.org/wiki/Special:Search?search={query}"
 
 [[shortcuts]]
 prefix = ":y"
-label = "Search YouTube: "
-base = "https://www.youtube.com/results?search_query={query}"
-mode = "url"
-
-[[shortcuts]]
-prefix = ":man"
-label = "Man page search: "
-base = "https://man.archlinux.org/search?q={query}"
-mode = "url"
+label  = "Search YouTube: "
+base   = "https://www.youtube.com/results?search_query={query}"
 
 [[shortcuts]]
 prefix = ":gh"
-label = "Search GitHub: "
-base = "https://github.com/search?q={query}&type=code"
-mode = "url"
+label  = "Search GitHub: "
+base   = "https://github.com/search?q={query}&type=code"
 
 [[shortcuts]]
 prefix = ":aw"
-label = "Search Arch Wiki: "
-base = "https://wiki.archlinux.org/index.php?search={query}"
-mode = "url"
+label  = "Search Arch Wiki: "
+base   = "https://wiki.archlinux.org/index.php?search={query}"
 
-# ==========================
-# Groups
-# ==========================
-[[groups]]
-name = "sys"
-query_mode = "filter"
+[[shortcuts]]
+prefix = ":aur"
+label  = "Search the AUR: "
+base   = "https://aur.archlinux.org/packages?K={query}"
+
+[[shortcuts]]
+prefix = ":man"
+label  = "Search man pages: "
+base   = "https://man.archlinux.org/search?q={query}"
+
+# ── :sys — session and power (KDE's logout saves the session cleanly) ───
+# These also show up in the normal search, so the last three ask first.
+
+[[shortcuts]]
+group    = "sys"
+label    = "Lock screen"
+base     = "loginctl lock-session"
+mode     = "shell"
+run_mode = "spawn"
+
+[[shortcuts]]
+group    = "sys"
+label    = "Suspend"
+base     = "systemctl suspend"
+mode     = "shell"
+run_mode = "spawn"
+
+[[shortcuts]]
+group    = "sys"
+label    = "Log out"
+base     = "qdbus6 org.kde.Shutdown /Shutdown logout"
+mode     = "shell"
+run_mode = "spawn"
+confirm  = true
+
+[[shortcuts]]
+group    = "sys"
+label    = "Reboot"
+base     = "qdbus6 org.kde.Shutdown /Shutdown logoutAndReboot"
+mode     = "shell"
+run_mode = "spawn"
+confirm  = true
+
+[[shortcuts]]
+group    = "sys"
+label    = "Shut down"
+base     = "qdbus6 org.kde.Shutdown /Shutdown logoutAndShutdown"
+mode     = "shell"
+run_mode = "spawn"
+confirm  = true
+
+# ── :ss — screenshots with Spectacle ────────────────────────────────────
+# Files go to Spectacle's configured save folder.
+
+[[shortcuts]]
+group    = "ss"
+label    = "Region → clipboard"
+base     = "spectacle -b -n -r -c"
+mode     = "shell"
+run_mode = "spawn"
+
+[[shortcuts]]
+group    = "ss"
+label    = "Region → file"
+base     = "spectacle -b -n -r"
+mode     = "shell"
+run_mode = "spawn"
+
+[[shortcuts]]
+group    = "ss"
+label    = "Monitor → clipboard"
+base     = "spectacle -b -n -m -c"
+mode     = "shell"
+run_mode = "spawn"
+
+[[shortcuts]]
+group    = "ss"
+label    = "Monitor → file"
+base     = "spectacle -b -n -m"
+mode     = "shell"
+run_mode = "spawn"
+
+[[shortcuts]]
+group    = "ss"
+label    = "Open Spectacle"
+base     = "spectacle"
+mode     = "shell"
+run_mode = "spawn"
+
+# ── :p — project folders ────────────────────────────────────────────────
+
+[[shortcuts]]
+group = "p"
+label = "NimLaunch"
+base  = "~/Projects/Github/Vyrnexis/NimLaunch"
+mode  = "file"
+
+[[shortcuts]]
+group = "p"
+label = "Nymph"
+base  = "~/Projects/Github/Vyrnexis/Nymph"
+mode  = "file"
+
+[[shortcuts]]
+group = "p"
+label = "Solus Welcome App"
+base  = "~/Projects/Github/Vyrnexis/welcome-app"
+mode  = "file"
+
+[[shortcuts]]
+group = "p"
+label = "Omawrite Standalone"
+base  = "~/Projects/Github/Vyrnexis/Omawrite-Standalone"
+mode  = "file"
+
+[[shortcuts]]
+group = "p"
+label = "Dotfiles"
+base  = "~/dotfiles"
+mode  = "file"
+
+# ── :d — documentation ──────────────────────────────────────────────────
+
+[[shortcuts]]
+group = "d"
+label = "Nim documentation"
+base  = "https://nim-lang.org/docs/"
+
+[[shortcuts]]
+group = "d"
+label = "Go packages"
+base  = "https://pkg.go.dev/"
+
+[[shortcuts]]
+group = "d"
+label = "Python documentation"
+base  = "https://docs.python.org/3/"
+
+[[shortcuts]]
+group = "d"
+label = "Free Pascal documentation"
+base  = "https://www.freepascal.org/docs.html"
+
+# ── :ch — cheatsheets (open in kitty) ───────────────────────────────────
+
+[[shortcuts]]
+group = "ch"
+label = "Helix keybindings"
+base  = "exec \"$HOME/.local/bin/helix-cheatsheet\""
+mode  = "shell"
+
+[[shortcuts]]
+group = "ch"
+label = "Kitty shortcuts"
+base  = "exec \"$HOME/.local/bin/kitty-cheatsheet\""
+mode  = "shell"
+
+[[shortcuts]]
+group = "ch"
+label = "Neovim keybindings"
+base  = "exec \"$HOME/.local/bin/nvim-cheatsheet\""
+mode  = "shell"
+
+# ── :svc <unit> — systemd inspection (opens in kitty) ───────────────────
+# "pass" mode hands the typed unit to every entry as {query}: `:svc sshd`.
 
 [[groups]]
-name = "svc"
+name       = "svc"
 query_mode = "pass"
 
-[[groups]]
-name = "docs"
-query_mode = "filter"
-
-[[groups]]
-name = "ss"
-query_mode = "filter"
-
-[[groups]]
-name = "proj"
-query_mode = "filter"
-
-[[groups]]
-name = "cheats"
-query_mode = "filter"
-
-[[groups]]
-name = "scripts"
-query_mode = "filter"
-
-# Service inspection passes the typed unit name to the selected command.
+[[shortcuts]]
+group = "svc"
+label = "status: "
+base  = "systemctl status {query}"
+mode  = "shell"
 
 [[shortcuts]]
 group = "svc"
-label = "systemctl status: "
-base = "systemctl status {query}"
-mode = "shell"
+label = "journal, this boot: "
+base  = "journalctl -u {query} -b"
+mode  = "shell"
 
 [[shortcuts]]
 group = "svc"
-label = "systemctl show: "
-base = "systemctl show {query}"
-mode = "shell"
+label = "journal, recent errors: "
+base  = "journalctl -u {query} -xe"
+mode  = "shell"
 
 [[shortcuts]]
 group = "svc"
-label = "systemctl cat: "
-base = "systemctl cat {query}"
-mode = "shell"
+label = "unit file: "
+base  = "systemctl cat {query}"
+mode  = "shell"
 
 [[shortcuts]]
 group = "svc"
-label = "journalctl -u (this boot): "
-base = "journalctl -u {query} -b"
-mode = "shell"
-
-[[shortcuts]]
-group = "svc"
-label = "journalctl -u (recent errors): "
-base = "journalctl -u {query} -xe"
-mode = "shell"
-
-[[shortcuts]]
-group = "docs"
-label = "Nim language documentation"
-base = "https://nim-lang.org/docs/"
-mode = "url"
-
-[[shortcuts]]
-group = "docs"
-label = "Go package documentation"
-base = "https://pkg.go.dev/"
-mode = "url"
-
-[[shortcuts]]
-group = "docs"
-label = "Python documentation"
-base = "https://docs.python.org/3/"
-mode = "url"
-
-[[shortcuts]]
-group = "docs"
-label = "Free Pascal documentation"
-base = "https://www.freepascal.org/docs.html"
-mode = "url"
-
-[[shortcuts]]
-group = "cheats"
-label = "Helix keybindings"
-base = "exec \"$HOME/.local/bin/helix-cheatsheet\""
-mode = "shell"
-run_mode = "terminal"
-stay_open = false
-
-[[shortcuts]]
-group = "cheats"
-label = "Kitty shortcuts"
-base = "exec \"$HOME/.local/bin/kitty-cheatsheet\""
-mode = "shell"
-run_mode = "terminal"
-stay_open = false
-
-[[shortcuts]]
-group = "cheats"
-label = "Neovim keybindings"
-base = "exec \"$HOME/.local/bin/nvim-cheatsheet\""
-mode = "shell"
-run_mode = "terminal"
-stay_open = false
-
-[[shortcuts]]
-group = "ss"
-label = "Screenshot area -> clipboard"
-base = "$HOME/.config/nimlaunch/scripts/nimlaunch_screenshot.sh area clipboard"
-mode = "shell"
-run_mode = "spawn"
-
-[[shortcuts]]
-group = "ss"
-label = "Screenshot area -> save"
-base = "$HOME/.config/nimlaunch/scripts/nimlaunch_screenshot.sh area save"
-mode = "shell"
-run_mode = "spawn"
-
-[[shortcuts]]
-group = "ss"
-label = "Full screenshot -> clipboard"
-base = "$HOME/.config/nimlaunch/scripts/nimlaunch_screenshot.sh full clipboard"
-mode = "shell"
-run_mode = "spawn"
-
-[[shortcuts]]
-group = "ss"
-label = "Full screenshot -> save"
-base = "$HOME/.config/nimlaunch/scripts/nimlaunch_screenshot.sh full save"
-mode = "shell"
-run_mode = "spawn"
-
-# ==========================
-# Script integrations
-# ==========================
-
-[[shortcuts]]
-prefix = ":m"
-label = "Calculate: "
-base = "$HOME/.config/nimlaunch/scripts/nimlaunch_calculator.sh {query}"
-mode = "shell"
-run_mode = "spawn"
-stay_open = false
-
-[[shortcuts]]
-group = "scripts"
-label = "Audio Sink"
-base = "$HOME/.config/nimlaunch/scripts/nimlaunch_audio.sh"
-mode = "shell"
-run_mode = "spawn"
-stay_open = false
-
-[[shortcuts]]
-group = "scripts"
-label = "Window Switcher"
-base = "$HOME/.config/nimlaunch/scripts/nimlaunch_windows.sh"
-mode = "shell"
-run_mode = "spawn"
-stay_open = false
-
-[[shortcuts]]
-group = "scripts"
-label = "Steam Games"
-base = "$HOME/.config/nimlaunch/scripts/nimlaunch_steam.sh"
-mode = "shell"
-run_mode = "spawn"
-stay_open = false
-
-[[shortcuts]]
-group = "scripts"
-label = "Clipboard Manager"
-base = "$HOME/.config/nimlaunch/scripts/nimlaunch_clipboard.sh"
-mode = "shell"
-run_mode = "spawn"
-stay_open = false
-
-[[shortcuts]]
-group = "scripts"
-label = "WiFi Network Manager"
-base = "$HOME/.config/nimlaunch/scripts/nimlaunch_wifi.sh"
-mode = "shell"
-run_mode = "spawn"
-stay_open = false
-
-[[shortcuts]]
-group = "scripts"
-label = "Bluetooth Manager"
-base = "$HOME/.config/nimlaunch/scripts/nimlaunch_bluetooth.sh"
-mode = "shell"
-run_mode = "spawn"
-stay_open = false
-
-[[shortcuts]]
-group = "sys"
-label = "Lock session"
-base = "loginctl lock-session"
-mode = "shell"
-run_mode = "spawn"
-stay_open = false
-
-[[shortcuts]]
-group = "sys"
-label = "Suspend system"
-base = "systemctl suspend"
-mode = "shell"
-run_mode = "spawn"
-stay_open = false
-
-[[shortcuts]]
-group = "sys"
-label = "Log out"
-base = "loginctl terminate-user \"$USER\""
-mode = "shell"
-run_mode = "spawn"
-stay_open = false
-
-[[shortcuts]]
-group = "sys"
-label = "Reboot system"
-base = "systemctl reboot"
-mode = "shell"
-run_mode = "spawn"
-stay_open = false
-
-[[shortcuts]]
-group = "sys"
-label = "Shut down system"
-base = "systemctl poweroff"
-mode = "shell"
-run_mode = "spawn"
-stay_open = false
-
-[[shortcuts]]
-group = "proj"
-label = "NimLaunch repo"
-base = "~/Projects/Gits/github/Vyrnexis/NimLaunch"
-mode = "file"
-
-[[shortcuts]]
-group = "proj"
-label = "Nymph"
-base = "~/Projects/Gits/github/Vyrnexis/Nymph"
-mode = "file"
-
-[[shortcuts]]
-group = "proj"
-label = "Solus Welcome App"
-base = "~/Projects/Gits/github/Vyrnexis/welcome-app"
-mode = "file"
-
-[[shortcuts]]
-group = "proj"
-label = "Omawrite Standalone"
-base = "~/Projects/Gits/github/Vyrnexis/Omawrite-Standalone"
-mode = "file"
-
-# ==========================
-# Themes
-# ==========================
-# Preview and select these themes with `:t`.
-
-[[themes]]
-name = "Default"
-bgColorHex = "#2E3440"
-fgColorHex = "#D8DEE9"
-highlightBgColorHex = "#88C0D0"
-highlightFgColorHex = "#2E3440"
-borderColorHex = "#8BE9FD"
-matchFgColorHex = "#f8c291"
-
-[[themes]]
-name = "Ayu Dark"
-bgColorHex = "#0F1419"
-fgColorHex = "#BFBDB6"
-highlightBgColorHex = "#59C2FF"
-highlightFgColorHex = "#0F1419"
-borderColorHex = "#1F2328"
-matchFgColorHex = ""
-
-[[themes]]
-name = "Ayu Light"
-bgColorHex = "#FAFAFA"
-fgColorHex = "#5C6773"
-highlightBgColorHex = "#399EE6"
-highlightFgColorHex = "#FAFAFA"
-borderColorHex = "#F0F0F0"
-matchFgColorHex = ""
-
-[[themes]]
-name = "Catppuccin Frappe"
-bgColorHex = "#303446"
-fgColorHex = "#C6D0F5"
-highlightBgColorHex = "#8CAAEE"
-highlightFgColorHex = "#303446"
-borderColorHex = "#414559"
-matchFgColorHex = ""
-
-[[themes]]
-name = "Catppuccin Latte"
-bgColorHex = "#EFF1F5"
-fgColorHex = "#4C4F69"
-highlightBgColorHex = "#1E66F5"
-highlightFgColorHex = "#EFF1F5"
-borderColorHex = "#BCC0CC"
-matchFgColorHex = ""
-
-[[themes]]
-name = "Catppuccin Macchiato"
-bgColorHex = "#24273A"
-fgColorHex = "#CAD3F5"
-highlightBgColorHex = "#8AADF4"
-highlightFgColorHex = "#24273A"
-borderColorHex = "#363A4F"
-matchFgColorHex = ""
-
-[[themes]]
-name = "Catppuccin Mocha"
-bgColorHex = "#1E1E2E"
-fgColorHex = "#CDD6F4"
-highlightBgColorHex = "#89B4FA"
-highlightFgColorHex = "#1E1E2E"
-borderColorHex = "#313244"
-matchFgColorHex = ""
-
-[[themes]]
-name = "Dracula"
-bgColorHex = "#282A36"
-fgColorHex = "#F8F8F2"
-highlightBgColorHex = "#BD93F9"
-highlightFgColorHex = "#282A36"
-borderColorHex = "#44475A"
-matchFgColorHex = ""
-
-[[themes]]
-name = "GitHub Dark"
-bgColorHex = "#0D1117"
-fgColorHex = "#E6EDF3"
-highlightBgColorHex = "#388BFD"
-highlightFgColorHex = "#0D1117"
-borderColorHex = "#30363D"
-matchFgColorHex = ""
-
-[[themes]]
-name = "GitHub Light"
-bgColorHex = "#FFFFFF"
-fgColorHex = "#1F2328"
-highlightBgColorHex = "#0969DA"
-highlightFgColorHex = "#FFFFFF"
-borderColorHex = "#D1D9E0"
-matchFgColorHex = ""
-
-[[themes]]
-name = "Gruvbox Dark"
-bgColorHex = "#282828"
-fgColorHex = "#EBDBB2"
-highlightBgColorHex = "#83A598"
-highlightFgColorHex = "#282828"
-borderColorHex = "#3C3836"
-matchFgColorHex = ""
-
-[[themes]]
-name = "Gruvbox Light"
-bgColorHex = "#FBF1C7"
-fgColorHex = "#3C3836"
-highlightBgColorHex = "#83A598"
-highlightFgColorHex = "#FBF1C7"
-borderColorHex = "#EBDBB2"
-matchFgColorHex = ""
-
-[[themes]]
-name = "Nord"
-bgColorHex = "#2E3440"
-fgColorHex = "#D8DEE9"
-highlightBgColorHex = "#88C0D0"
-highlightFgColorHex = "#2E3440"
-borderColorHex = "#4C566A"
-matchFgColorHex = ""
-[theme]
-# NimLaunch updates this value when a theme is selected.
-last_chosen = "Default"
+label = "properties: "
+base  = "systemctl show {query}"
+mode  = "shell"

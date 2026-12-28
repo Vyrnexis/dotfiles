@@ -1,20 +1,82 @@
 #!/usr/bin/env bash
+# NimLaunch example: Wi-Fi networks via NetworkManager.
+#
+# Lists nearby networks with signal strength and security, strongest first, and
+# connects to the one you pick. Saved networks connect straight away; picking the
+# connected one asks before it disconnects. For a new secured network the script asks for the
+# password in a second NimLaunch prompt, which hides what you type (see
+# docs/dmenu.md, "Free text"). nmcli receives the password as an argument, so
+# use this on a machine you trust. Rows also rescan and toggle the Wi-Fi radio.
+#
+# Dependencies: nimlaunch, nmcli (NetworkManager). Optional: notify-send.
+# Note: a saved network is recognised by a connection named like its SSID,
+#       which is what `nmcli device wifi connect` creates.
+#
+# Bind it in nimlaunch.toml:
+#   [[shortcuts]]
+#   group    = "scripts"
+#   label    = "Wi-Fi"
+#   base     = "bash ~/.config/nimlaunch/scripts/nimlaunch_wifi.sh"
+#   mode     = "shell"
+#   run_mode = "spawn"
 set -euo pipefail
 
 NIMLAUNCH_BIN="${NIMLAUNCH_BIN:-nimlaunch}"
 NMCLI_BIN="${NMCLI_BIN:-nmcli}"
+RESCAN_LABEL="Rescan networks"
+
+# Stops with status $1 and a message. Started from NimLaunch there is no terminal
+# to read it in, so it is shown as a notification too.
+fail() {
+  printf 'nimlaunch_wifi: %s\n' "$2" >&2
+  if command -v notify-send >/dev/null 2>&1; then
+    notify-send "NimLaunch" "$2" -i dialog-error || true
+  fi
+  exit "$1"
+}
 
 # Exits with an actionable message when a required command is unavailable.
 require_command() {
   local command_name="$1"
 
   if ! command -v "$command_name" >/dev/null 2>&1; then
-    printf 'nimlaunch_wifi: required command not found: %s\n' "$command_name" >&2
-    exit 127
+    fail 127 "required command not found: $command_name"
   fi
 }
 
-# Splits one escaped nmcli record into the global nmcli_fields array.
+# Prints one dmenu row: a label plus an icon name or path.
+item() {
+  printf '%s\0icon\x1f%s\n' "$1" "${2:-}"
+}
+
+# Exits quietly when the menu was cancelled (status 1), otherwise propagates.
+cancelled() {
+  (($1 == 1)) && exit 0
+  exit "$1"
+}
+
+# Prints the index of the first argument within the remaining ones.
+index_of() {
+  local needle="$1" index=0 candidate
+  shift
+  for candidate in "$@"; do
+    if [[ "$candidate" == "$needle" ]]; then
+      printf '%s' "$index"
+      return 0
+    fi
+    index=$((index + 1))
+  done
+  return 1
+}
+
+# Sends a desktop notification when notify-send is available.
+notify() {
+  if command -v notify-send >/dev/null 2>&1; then
+    notify-send "Wi-Fi" "$1" -i network-wireless || true
+  fi
+}
+
+# Splits one escaped nmcli --terse record into the global nmcli_fields array.
 parse_nmcli_record() {
   local record="$1"
   local character field="" escaped=0 index
@@ -38,118 +100,164 @@ parse_nmcli_record() {
   nmcli_fields+=("$field")
 }
 
-# Prompts for a Wi-Fi password without displaying it in NimLaunch.
+# Asks for a password with hidden input; prints it, fails when cancelled.
 prompt_password() {
-  local ssid="$1"
-
-  if command -v zenity >/dev/null 2>&1; then
-    zenity --password --title="Wi-Fi password" --text="Password for $ssid"
-  elif command -v kdialog >/dev/null 2>&1; then
-    kdialog --password "Password for $ssid"
-  else
-    printf 'nimlaunch_wifi: zenity or kdialog is required for secure password entry\n' >&2
-    return 127
-  fi
+  local text
+  text="$("$NIMLAUNCH_BIN" --dmenu --password -p "Password for $1:" </dev/null)" || return 1
+  [[ -n "$text" ]] || return 1
+  printf '%s' "$text"
 }
 
-# Sends a desktop notification when notify-send is available.
-notify_wifi() {
-  local message="$1"
+# Fills known_profiles[] with the names of saved Wi-Fi connections.
+load_known_profiles() {
+  local record name
+  known_profiles=()
+  while IFS= read -r record; do
+    [[ "${record%%:*}" == "802-11-wireless" ]] || continue
+    name="${record#*:}"
+    name="${name//\\:/:}"
+    name="${name//\\\\/\\}"
+    known_profiles["$name"]=1
+  done < <("$NMCLI_BIN" --terse --escape yes --fields TYPE,NAME connection show)
+}
 
-  if command -v notify-send >/dev/null 2>&1; then
-    notify-send "Wi-Fi" "$message" -i network-wireless || true
+# Fills the network arrays from the current scan, keeping the strongest
+# access point per SSID.
+load_networks() {
+  local record active signal security ssid index
+
+  ssids=()
+  signal_of=()
+  securities=()
+  labels=()
+  icons=()
+  actives=()
+  declare -A position=()
+  while IFS= read -r record; do
+    parse_nmcli_record "$record"
+    ((${#nmcli_fields[@]} >= 4)) || continue
+    active="${nmcli_fields[0]}"
+    signal="${nmcli_fields[1]}"
+    security="${nmcli_fields[2]}"
+    ssid="${nmcli_fields[3]}"
+    [[ -n "$ssid" ]] || continue
+    [[ "$security" == "--" ]] && security=""
+
+    if [[ -n "${position[$ssid]+set}" ]]; then
+      index="${position[$ssid]}"
+      # Same network seen again: keep the stronger signal, never lose "in use".
+      [[ "$active" == "*" ]] && actives[index]=1
+      ((signal > signal_of[index])) || continue
+    else
+      index="${#ssids[@]}"
+      position["$ssid"]="$index"
+      actives[index]=0
+      [[ "$active" == "*" ]] && actives[index]=1
+    fi
+    ssids[index]="$ssid"
+    securities[index]="$security"
+    signal_of[index]="$signal"
+  done < <("$NMCLI_BIN" --terse --escape yes --fields IN-USE,SIGNAL,SECURITY,SSID device wifi list)
+
+  for index in "${!ssids[@]}"; do
+    labels[index]="${ssids[$index]} — ${signal_of[$index]}% ${securities[$index]:-open}"
+    icons[index]="network-wireless"
+    [[ -z "${securities[$index]}" ]] || icons[index]="network-wireless-encrypted"
+    if ((actives[index])); then
+      labels[index]="${labels[$index]} (connected)"
+    fi
+  done
+}
+
+# Connects to, or disconnects from, the network at index $1.
+activate_network() {
+  local ssid="${ssids[$1]}" security="${securities[$1]}" password output
+
+  if ((actives[$1])); then
+    # It is usually the first row, so a stray Enter must not cut the connection.
+    output="$({
+      item "Stay connected" dialog-cancel
+      item "Disconnect" network-wireless-disconnected
+    } | "$NIMLAUNCH_BIN" --dmenu -p "$ssid:")" || return 0
+    [[ "$output" == "Disconnect" ]] || return 0
+    if output="$("$NMCLI_BIN" connection down id "$ssid" 2>&1)"; then
+      notify "Disconnected from $ssid"
+    else
+      notify "Could not disconnect: $output"
+      return 1
+    fi
+    return 0
   fi
+
+  notify "Connecting to $ssid…"
+  if [[ -n "${known_profiles[$ssid]+set}" ]]; then
+    output="$("$NMCLI_BIN" connection up id "$ssid" 2>&1)" || {
+      notify "Could not connect to $ssid: $output"
+      return 1
+    }
+  elif [[ -z "$security" ]]; then
+    output="$("$NMCLI_BIN" device wifi connect "$ssid" 2>&1)" || {
+      notify "Could not connect to $ssid: $output"
+      return 1
+    }
+  else
+    password="$(prompt_password "$ssid")" || return 0
+    output="$("$NMCLI_BIN" device wifi connect "$ssid" password "$password" 2>&1)" || {
+      # nmcli keeps the profile of a failed attempt; drop it so a retry asks again.
+      "$NMCLI_BIN" connection delete id "$ssid" >/dev/null 2>&1 || true
+      notify "Could not connect to $ssid: $output"
+      return 1
+    }
+  fi
+  notify "Connected to $ssid"
 }
 
 require_command "$NIMLAUNCH_BIN"
 require_command "$NMCLI_BIN"
 
-declare -a wifi_ssids=()
-declare -a wifi_security=()
-declare -a wifi_labels=()
-declare -a wifi_icons=()
-declare -A seen_ssids=()
-declare -a nmcli_fields=()
+declare -a ssids=() securities=() labels=() icons=() actives=() signal_of=()
+declare -A known_profiles=()
 
-while IFS= read -r record; do
-  parse_nmcli_record "$record"
-  ((${#nmcli_fields[@]} >= 3)) || continue
-  active="${nmcli_fields[0]}"
-  security="${nmcli_fields[1]}"
-  ssid="${nmcli_fields[2]}"
-  [[ -n "$ssid" && -z "${seen_ssids[$ssid]+present}" ]] || continue
-  seen_ssids["$ssid"]=1
-
-  status=""
-  [[ "$active" == "*" || "$active" == "yes" ]] && status=" [connected]"
-  if [[ -z "$security" || "$security" == "--" ]]; then
-    security_label="open"
-    icon="network-wireless"
-  else
-    security_label="$security"
-    icon="network-wireless-encrypted"
+while true; do
+  radio="$("$NMCLI_BIN" radio wifi)"
+  if [[ "$radio" != enabled ]]; then
+    selection="$(item "Turn Wi-Fi on" network-wireless |
+      "$NIMLAUNCH_BIN" --dmenu -p "Wi-Fi is off:")" || cancelled $?
+    if [[ "$selection" == "Turn Wi-Fi on" ]]; then
+      "$NMCLI_BIN" radio wifi on
+      notify "Turned on"
+    fi
+    exit 0
   fi
 
-  wifi_ssids+=("$ssid")
-  wifi_security+=("$security")
-  wifi_labels+=("$ssid$status [$security_label]")
-  wifi_icons+=("$icon")
-done < <("$NMCLI_BIN" --terse --escape yes --fields IN-USE,SECURITY,SSID device wifi list)
+  load_known_profiles
+  load_networks
 
-((${#wifi_ssids[@]} > 0)) || {
-  printf 'nimlaunch_wifi: no Wi-Fi networks found\n' >&2
-  exit 1
-}
+  selection="$({
+    for index in "${!labels[@]}"; do
+      item "${labels[$index]}" "${icons[$index]}"
+    done
+    item "$RESCAN_LABEL" view-refresh
+    item "Turn Wi-Fi off" network-wireless-disabled
+  } | "$NIMLAUNCH_BIN" --dmenu -p "Wi-Fi:")" || cancelled $?
+  [[ -n "$selection" ]] || exit 0
 
-selection="$(
-  for index in "${!wifi_labels[@]}"; do
-    printf '%s\0icon\x1f%s\n' "${wifi_labels[$index]}" "${wifi_icons[$index]}"
-  done | "$NIMLAUNCH_BIN" --dmenu -p "Wi-Fi:"
-)" || {
-  selection_status=$?
-  ((selection_status == 1)) && exit 0
-  exit "$selection_status"
-}
-[[ -n "$selection" ]] || exit 0
-
-selected_index=""
-for index in "${!wifi_labels[@]}"; do
-  if [[ "${wifi_labels[$index]}" == "$selection" ]]; then
-    selected_index="$index"
-    break
+  if index="$(index_of "$selection" "${labels[@]}")"; then
+    activate_network "$index"
+    exit 0
   fi
+  case "$selection" in
+    "$RESCAN_LABEL")
+      "$NMCLI_BIN" device wifi rescan >/dev/null 2>&1 || true
+      sleep 3 # give the scan a moment, then show the menu again
+      ;;
+    "Turn Wi-Fi off")
+      "$NMCLI_BIN" radio wifi off
+      notify "Turned off"
+      exit 0
+      ;;
+    *)
+      fail 1 "no such entry: $selection"
+      ;;
+  esac
 done
-[[ -n "$selected_index" ]] || {
-  printf 'nimlaunch_wifi: selection did not match a Wi-Fi network\n' >&2
-  exit 1
-}
-
-ssid="${wifi_ssids[$selected_index]}"
-security="${wifi_security[$selected_index]}"
-notify_wifi "Connecting to $ssid"
-
-if "$NMCLI_BIN" device wifi connect "$ssid" >/dev/null 2>&1; then
-  notify_wifi "Connected to $ssid"
-  exit 0
-fi
-
-if [[ -z "$security" || "$security" == "--" ]]; then
-  printf 'nimlaunch_wifi: failed to connect to open network: %s\n' "$ssid" >&2
-  exit 1
-fi
-
-if password="$(prompt_password "$ssid")"; then
-  :
-else
-  prompt_status=$?
-  ((prompt_status == 1)) && exit 0
-  exit "$prompt_status"
-fi
-[[ -n "$password" ]] || exit 0
-
-if "$NMCLI_BIN" device wifi connect "$ssid" password "$password" >/dev/null; then
-  notify_wifi "Connected to $ssid"
-else
-  notify_wifi "Failed to connect to $ssid"
-  exit 1
-fi
