@@ -1,0 +1,148 @@
+# nimdow-wl config. Saved changes apply at once; `nimdow-wl --check-config` prints mistakes.
+# Only what is set is in here. All options and default keys: /etc/xdg/nimdow-wl/config.toml,
+# `man nimdow-wl`, and super+/ for the keys in use.
+
+# --- Keys -------------------------------------------------------------------
+
+[keys]
+# Programs
+"super+Return" = { run = "kitty", description = "Terminal" }
+"super+d" = { run = "nimlaunch", description = "Application launcher" }
+"super+i" = { run = "zen-browser", description = "Browser" }
+"Print" = { run = "sh -c 'grim -g \"$(slurp)\" - | wl-copy'", description = "Screenshot region to clipboard" }
+
+# Windows
+"super+q" = "destroySelectedWindow"
+"super+shift+q" = "none"
+
+# Arrows: super moves between windows and columns, super+ctrl between tags (swapped from the defaults).
+"super+Left" = "focusLeft"
+"super+Right" = "focusRight"
+"super+shift+Left" = "moveWindowLeft"
+"super+shift+Right" = "moveWindowRight"
+"super+ctrl+Left" = "goToLeftTag"
+"super+ctrl+Right" = "goToRightTag"
+"super+ctrl+shift+Left" = "moveWindowToLeftTag"
+"super+ctrl+shift+Right" = "moveWindowToRightTag"
+
+# Media keys (whileLocked: they also work on the lock screen)
+"XF86AudioRaiseVolume" = { run = "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+", description = "Volume up", whileLocked = true }
+"XF86AudioLowerVolume" = { run = "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%-", description = "Volume down", whileLocked = true }
+"XF86AudioMute" = { run = "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle", description = "Mute", whileLocked = true }
+"XF86AudioMicMute" = { run = "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle", description = "Mute microphone", whileLocked = true }
+"XF86MonBrightnessUp" = { run = "brightnessctl set 5%+", description = "Brightness up", whileLocked = true }
+"XF86MonBrightnessDown" = { run = "brightnessctl set 5%-", description = "Brightness down", whileLocked = true }
+
+# --- Look and behaviour (Gruvbox Dark) --------------------------------------
+
+[settings]
+# Windows
+borderWidth = 2
+borderColorUnfocused = "#3c3836"
+borderColorFocused = "#b8bb26"
+gapSize = 8
+outerGap = 0
+resizeStep = 10
+floatingWidth = 50
+floatingHeight = 50
+floatingStep = 40
+scratchpadWidth = 500
+scratchpadHeight = 300
+
+# Bar
+barHeight = 30
+barPosition = "top"
+barWindowList = true            # a button for each window instead of the title
+barMenuCommand = "nimlaunch --config ~/.config/nimdow-wl/startmenu.toml"    # the menu button on the left
+barButtonColor = "#3c3836"
+barActiveColor = "#504945"
+barBackgroundColor = "#282828"
+barForegroundColor = "#ebdbb2"
+barSelectionColor = "#fabd2f"
+barHasWindowsColor = "#83a598"
+barTransparency = 255
+barShowIndicator = true
+barTagPadding = 12
+windowTitlePosition = "center"
+barFonts = [
+  "MesloLGS Nerd Font:size=12:antialias=true",
+  "NotoColorEmoji:size=12:antialias=true"
+]
+
+# Tray and menus
+trayEnabled = true
+trayMonitor = 1
+trayIconPadding = 4
+trayIconSpacing = 6
+menuBorderColor = "#b8bb26"
+menuWidthMin = 180
+
+# Other
+modKey = "super"
+reverseTagScrolling = false
+hotkeyOverlayAtStartup = true
+loggingEnabled = false
+
+[input.mouse]
+naturalScroll = false
+accelSpeed = 0.6
+
+# Tag 1 scrolls (super+t switches a tag by hand); labels of the tags.
+[monitors.default.tags]
+1.layout = "scrolling"
+1.displayString = "󰎤"
+2.displayString = "󰎧"
+3.displayString = "󰎪"
+4.displayString = "󰎭"
+5.displayString = "󰎱"
+6.displayString = "󰎳"
+7.displayString = "󰎶"
+8.displayString = "󰎹"
+9.displayString = "󰎼"
+
+# --- Bar status -------------------------------------------------------------
+
+# The segments are set in ~/.config/nimdow-wl/status.toml.
+[status]
+command = "nimdow-wl-status --stdout"
+
+# Clicks on the segments, numbered in their order: 1 updates, 2 weather, 3 memory, 4 volume,
+# 5 battery, 6 date, 7 network. %7 is the button: 1 left, 3 right, 4 and 5 the wheel.
+# Updates
+[[startProcess]]
+command = "kitty --title 'Arch updates' -e sh -c 'if command -v paru >/dev/null; then paru -Syu; elif command -v yay >/dev/null; then yay -Syu; else sudo pacman -Syu; fi; echo; printf \"Press Enter to close\"; read _'"
+clickRegion = 1
+
+# Weather
+[[startProcess]]
+command = "kitty --title Weather -e sh -c 'curl -s wttr.in; printf \"Press Enter to close\"; read _'"
+clickRegion = 2
+
+# Volume: left click mutes, right click opens the mixer, the wheel changes it
+[[startProcess]]
+command = "sh -c 'case %7 in 4) wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+ ;; 5) wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%- ;; 1) wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle ;; 3) pavucontrol ;; esac'"
+clickRegion = 4
+
+# Network
+[[startProcess]]
+command = "kitty --title Network -e nmtui"
+clickRegion = 7
+
+# --- Programs ---------------------------------------------------------------
+
+[autostart]
+exec = [
+  "swaybg -i /usr/share/backgrounds/nimdow-wl/reverie.jpg -m fill -c '#282828'",
+  "mako",
+  "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1",
+  "swayidle -w timeout 600 'swaylock -f -c 282828' timeout 900 'systemctl suspend' before-sleep 'swaylock -f -c 282828'",
+]
+
+[[appRule]]
+class = "nimlaunch"
+title = "nimlaunch"
+state = "floating"
+
+[[appRule]]
+class = "io.github.vyrnexis.AppGlider"
+state = "floating"

@@ -6,3 +6,6 @@
 
 # Machine-local Helix runtime checkout
 helix/.config/helix/runtime
+
+# Local backups of the nimdow-wl configuration
+nimdow-wl/.config/nimdow-wl/*.bak*

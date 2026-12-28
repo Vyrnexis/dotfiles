@@ -1,0 +1,57 @@
+# NimLaunch as the start menu of the nimdow-wl bar (barMenuCommand in config.toml).
+# super+d still opens NimLaunch with ~/.config/nimlaunch/nimlaunch.toml.
+# All settings: docs/configuration.md of NimLaunch. The theme is the one chosen with :t.
+
+[window]
+layer_shell = true      # NimLaunch places itself
+video_driver = "wayland" # without it NimLaunch may pick X11, which ignores the position
+center = false          # at the position below, from the top left corner of the screen
+position_x = 8
+position_y = 44         # barHeight (30) and gapSize (8)
+width = 480
+max_visible_items = 14  # sets the height
+
+[font]
+fontname = "JetBrainsMono Nerd Font:size=15"
+
+[terminal]
+program = "kitty"
+
+# :sys lists these; typing "reboot" finds them too.
+[[shortcuts]]
+group    = "sys"
+label    = "Lock screen"
+base     = "nimdow-wl --lock-session"
+mode     = "shell"
+run_mode = "spawn"
+
+[[shortcuts]]
+group    = "sys"
+label    = "Suspend"
+base     = "systemctl suspend"
+mode     = "shell"
+run_mode = "spawn"
+
+[[shortcuts]]
+group    = "sys"
+label    = "Log out"
+base     = "nimdow-wl --exit-session"
+mode     = "shell"
+run_mode = "spawn"
+confirm  = true
+
+[[shortcuts]]
+group    = "sys"
+label    = "Reboot"
+base     = "systemctl reboot"
+mode     = "shell"
+run_mode = "spawn"
+confirm  = true
+
+[[shortcuts]]
+group    = "sys"
+label    = "Shut down"
+base     = "systemctl poweroff"
+mode     = "shell"
+run_mode = "spawn"
+confirm  = true
