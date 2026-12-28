@@ -61,8 +61,8 @@ nimlaunch/.config/nimlaunch/
 
 Each script checks its own requirements and reports missing commands: `steam`,
 `nmcli`, `bluetoothctl`, `wpctl`, `ssh`, `busctl` and `jq` (windows), and `qdbus6`
-for KDE Klipper (clipboard). Screenshots use Spectacle, and the session actions use
-KDE's `org.kde.Shutdown` D-Bus interface so Plasma saves the session.
+for KDE Klipper (clipboard). Screenshots use Spectacle, and the session actions
+work in KDE (through `org.kde.Shutdown`, so Plasma saves the session) and nimdow-wl.
 
 The `:t` theme selector stores the chosen theme in `~/.local/state/nimlaunch`, so it
 does not modify this tracked file.

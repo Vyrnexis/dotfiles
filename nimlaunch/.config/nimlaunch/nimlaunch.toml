@@ -140,13 +140,13 @@ prefix = ":man"
 label  = "Search man pages: "
 base   = "https://man.archlinux.org/search?q={query}"
 
-# ── :sys — session and power (KDE's logout saves the session cleanly) ───
+# ── :sys — session and power, in KDE and nimdow-wl ──────────────────────
 # These also show up in the normal search, so the last three ask first.
 
 [[shortcuts]]
 group    = "sys"
 label    = "Lock screen"
-base     = "loginctl lock-session"
+base     = "$HOME/.config/nimlaunch/scripts/nimlaunch_session.sh lock"
 mode     = "shell"
 run_mode = "spawn"
 
@@ -160,7 +160,7 @@ run_mode = "spawn"
 [[shortcuts]]
 group    = "sys"
 label    = "Log out"
-base     = "qdbus6 org.kde.Shutdown /Shutdown logout"
+base     = "$HOME/.config/nimlaunch/scripts/nimlaunch_session.sh logout"
 mode     = "shell"
 run_mode = "spawn"
 confirm  = true
@@ -168,7 +168,7 @@ confirm  = true
 [[shortcuts]]
 group    = "sys"
 label    = "Reboot"
-base     = "qdbus6 org.kde.Shutdown /Shutdown logoutAndReboot"
+base     = "$HOME/.config/nimlaunch/scripts/nimlaunch_session.sh reboot"
 mode     = "shell"
 run_mode = "spawn"
 confirm  = true
@@ -176,7 +176,7 @@ confirm  = true
 [[shortcuts]]
 group    = "sys"
 label    = "Shut down"
-base     = "qdbus6 org.kde.Shutdown /Shutdown logoutAndShutdown"
+base     = "$HOME/.config/nimlaunch/scripts/nimlaunch_session.sh shutdown"
 mode     = "shell"
 run_mode = "spawn"
 confirm  = true

@@ -60,8 +60,8 @@ unquoted. NimLaunch applies shell-safe quoting before it substitutes the value.
 
 ## Included Plugins
 
-These are copies of the examples in the NimLaunch repository
-(`examples/scripts`); update them from there.
+Except for `nimlaunch_session.sh`, these are copies of the examples in the NimLaunch
+repository (`examples/scripts`); update them from there.
 
 | Plugin | Shortcut | Purpose | Required commands |
 |--------|----------|---------|-------------------|
@@ -70,6 +70,7 @@ These are copies of the examples in the NimLaunch repository
 | `nimlaunch_calculator.sh` | `:m` | Interactive calculator, copies the result | `awk`; optional `wl-copy` |
 | `nimlaunch_clipboard.sh` | `:cb` | Restore or clear clipboard history | `cliphist` + `wl-copy`, or Klipper + `qdbus6` |
 | `nimlaunch_processes.sh` | `:kill` | End or force quit a program, after asking | `ps` |
+| `nimlaunch_session.sh` | `:sys` | Lock, log out, reboot or shut down | KDE: `qdbus6`; else `nimdow-wl`, `systemctl` |
 | `nimlaunch_ssh.sh` | `:ssh` | Connect to an SSH host in a terminal | `ssh`, a terminal |
 | `nimlaunch_steam.sh` | `:st` | Launch an installed Steam game | `steam`, `awk` |
 | `nimlaunch_wifi.sh` | `:wifi` | Connect, rescan, toggle Wi-Fi | `nmcli` |
